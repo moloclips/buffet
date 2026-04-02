@@ -1,0 +1,10 @@
+Help me write a tweet to accompany a short vertical video:
+
+Source video(s):
+{sources}
+
+Transcript:
+{subtitles}
+
+Latest draft:
+{description}

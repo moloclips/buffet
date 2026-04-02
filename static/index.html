@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Buffet</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%9A%80%3C/text%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <aside class="sidebar">
+        <section class="panel">
+          <button id="export-timeline" class="primary-action">Export Current Timeline Data</button>
+          <button id="refresh-from-file" class="secondary">Refresh From File</button>
+        </section>
+
+        <section class="panel">
+          <label for="target-short" class="field-label">File</label>
+          <div class="file-row">
+            <p id="target-short" class="message"></p>
+          </div>
+          <button id="pick-file" class="secondary">Choose Different File</button>
+        </section>
+
+        <section class="panel">
+          <button id="master-file">Master</button>
+        </section>
+
+        <section class="panel">
+          <div class="field-label">Upload</div>
+          <div class="upload-buttons">
+            <button id="upload-youtube">Upload YT</button>
+            <button id="upload-tiktok" class="secondary">Upload TikTok</button>
+            <button id="upload-twitter" class="secondary">Upload Twitter</button>
+            <button id="upload-instagram" class="secondary">Upload Instagram</button>
+          </div>
+        </section>
+
+        <section class="panel log-panel">
+          <pre id="log"></pre>
+        </section>
+      </aside>
+
+      <section class="main-column">
+        <section class="panel">
+          <div class="panel-title">Timeline Data</div>
+          <div class="raw-grid">
+            <div class="raw-subtitles">
+              <div class="subpanel-title">Subtitles</div>
+              <div id="subtitles-view" class="subtitles-view"></div>
+            </div>
+            <div class="raw-sources">
+              <div class="subpanel-title">Sources And Chunks</div>
+              <div id="sources" class="sources"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-title">Selected Source</div>
+          <div id="selected-link" class="selected-summary"></div>
+        </section>
+
+        <section class="panel">
+          <div class="description-head">
+            <label for="description" class="field-label">Description</label>
+            <div class="budget-wrap" aria-hidden="true">
+              <div class="budget-bar">
+                <div id="description-budget-fill" class="budget-fill"></div>
+              </div>
+              <div id="description-budget-text" class="budget-text">0 / 280</div>
+            </div>
+          </div>
+          <textarea id="description" rows="7"></textarea>
+          <div id="description-line-guide" class="description-line-guide"></div>
+          <div class="row">
+            <button id="save-description">Save Description</button>
+            <button id="open-codex" class="secondary">codex</button>
+            <button id="open-gemini" class="secondary">gemini</button>
+            <button id="open-claude" class="secondary">claude</button>
+          </div>
+        </section>
+
+        <section class="panel queue-panel">
+          <div class="queue-head">
+            <div class="panel-title">Queued Shorts</div>
+            <div class="queue-filters">
+              <label><input id="show-scheduled" type="checkbox" checked /> Scheduled</label>
+              <label><input id="show-unscheduled" type="checkbox" checked /> Unscheduled</label>
+            </div>
+          </div>
+          <div id="short-queue" class="short-queue"></div>
+        </section>
+      </section>
+    </main>
+
+    <div id="missing-sources-modal" class="modal hidden">
+      <div class="modal-card">
+        <h2>Missing Sources</h2>
+        <div id="missing-sources-list" class="missing-sources-list"></div>
+      </div>
+    </div>
+    <script src="/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,9 @@
+data/
+outbox/
+uploads/
+__pycache__/
+*.pyc
+.DS_Store
+client_secret*.json
+youtube_oauth_token.json
+*.log

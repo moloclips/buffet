@@ -1,0 +1,171 @@
+{
+  "launcher": {
+    "host": "127.0.0.1",
+    "port": 8790,
+    "title": "Diego DevHub"
+  },
+  "groups": [
+    {
+      "id": "voter-guide",
+      "name": "AI Voter Guide",
+      "description": "Research, review, build, and hot-reload preview for the voter guide.",
+      "services": [
+        "voter-research-ui",
+        "voter-build-watch",
+        "voter-hot-preview"
+      ]
+    },
+    {
+      "id": "media-tools",
+      "name": "Media Tools",
+      "description": "Moloclips utilities and local publishing tools.",
+      "services": [
+        "moloclips-launcher",
+        "perfect-pitch-trainer",
+        "dip-editor",
+        "buffet"
+      ]
+    }
+  ],
+  "services": [
+    {
+      "id": "voter-research-ui",
+      "name": "Research",
+      "description": "Review and approve queued voter-guide changes.",
+      "cwd": "/Users/diego/Desktop/Politics/AI Voter Guide",
+      "command": [
+        "/opt/homebrew/bin/python3",
+        "/Users/diego/Desktop/Politics/AI Voter Guide/scripts/review_changes_ui.py"
+      ],
+      "port": 8767,
+      "url": "http://127.0.0.1:8767",
+      "health_url": "http://127.0.0.1:8767/health",
+      "log_file": "/tmp/devhub-voter-review-ui.log",
+      "watch_paths": [
+        "/Users/diego/Desktop/Politics/AI Voter Guide/scripts/review_changes_ui.py"
+      ],
+      "auto_restart": true
+    },
+    {
+      "id": "voter-build-watch",
+      "name": "Styling Build Watch",
+      "description": "Watches template/data changes and rebuilds the voter guide.",
+      "cwd": "/Users/diego/Desktop/Politics/AI Voter Guide",
+      "command": [
+        "/opt/homebrew/bin/python3",
+        "/Users/diego/Desktop/Politics/AI Voter Guide/scripts/watch_build.py"
+      ],
+      "log_file": "/tmp/devhub-voter-build-watch.log",
+      "watch_paths": [
+        "/Users/diego/Desktop/Politics/AI Voter Guide/scripts/watch_build.py"
+      ],
+      "auto_restart": true
+    },
+    {
+      "id": "voter-hot-preview",
+      "name": "Styling Hot Preview",
+      "description": "Serves the voter guide with built-in browser auto-reload on file changes.",
+      "cwd": "/Users/diego/Desktop/Politics/AI Voter Guide",
+      "command": [
+        "/opt/homebrew/bin/python3",
+        "/Users/diego/Desktop/Ego/devhub/tools/hot_reload_static.py",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "5503",
+        "--directory",
+        "/Users/diego/Desktop/Politics/AI Voter Guide",
+        "--watch",
+        "/Users/diego/Desktop/Politics/AI Voter Guide/guide.html",
+        "--watch",
+        "/Users/diego/Desktop/Politics/AI Voter Guide/data",
+        "--watch",
+        "/Users/diego/Desktop/Politics/AI Voter Guide/template.html"
+      ],
+      "port": 5503,
+      "url": "http://127.0.0.1:5503/guide.html",
+      "log_file": "/tmp/devhub-voter-hot-preview.log",
+      "watch_paths": [
+        "/Users/diego/Desktop/Ego/devhub/tools/hot_reload_static.py"
+      ],
+      "auto_restart": true
+    },
+    {
+      "id": "moloclips-launcher",
+      "name": "Moloclips Helper",
+      "description": "Local UI for DaVinci Resolve helper scripts.",
+      "cwd": "/Users/diego/Desktop/Alignment/Moloclips/Davinci Resolve",
+      "command": [
+        "/opt/homebrew/bin/python3",
+        "/Users/diego/Desktop/Alignment/Moloclips/Davinci Resolve/launcher_web.py"
+      ],
+      "port": 8765,
+      "url": "http://127.0.0.1:8765",
+      "health_url": "http://127.0.0.1:8765/health",
+      "log_file": "/tmp/devhub-moloclips-launcher.log",
+      "watch_paths": [
+        "/Users/diego/Desktop/Alignment/Moloclips/Davinci Resolve/launcher_web.py",
+        "/Users/diego/Desktop/Alignment/Moloclips/Davinci Resolve/launcher_web.html"
+      ],
+      "auto_restart": true
+    },
+    {
+      "id": "perfect-pitch-trainer",
+      "name": "Perfect Pitch Trainer",
+      "description": "Browser trainer with CSV logging.",
+      "cwd": "/Users/diego/Desktop/Music/Ear Training",
+      "command": [
+        "/opt/homebrew/bin/python3",
+        "/Users/diego/Desktop/Music/Ear Training/trainer.py",
+        "--port",
+        "8877"
+      ],
+      "port": 8877,
+      "url": "http://127.0.0.1:8877",
+      "log_file": "/tmp/devhub-perfect-pitch.log",
+      "watch_paths": [
+        "/Users/diego/Desktop/Music/Ear Training/trainer.py"
+      ],
+      "auto_restart": true
+    },
+    {
+      "id": "dip-editor",
+      "name": "DIP Editor",
+      "description": "One-pager editor and PDF generator for policymaker leave-behinds.",
+      "cwd": "/Users/diego/Desktop/Alignment/Moloclips/DIP",
+      "command": [
+        "/Users/diego/Desktop/Alignment/Moloclips/.venv/bin/python",
+        "/Users/diego/Desktop/Alignment/Moloclips/DIP/scripts/server.py"
+      ],
+      "port": 8769,
+      "url": "http://127.0.0.1:8769",
+      "log_file": "/tmp/devhub-dip-editor.log",
+      "watch_paths": [
+        "/Users/diego/Desktop/Alignment/Moloclips/DIP/scripts/server.py",
+        "/Users/diego/Desktop/Alignment/Moloclips/DIP/scripts/generate_dip.py",
+        "/Users/diego/Desktop/Alignment/Moloclips/DIP/static/editor.html"
+      ],
+      "auto_restart": true
+    },
+    {
+      "id": "buffet",
+      "name": "Buffet",
+      "description": "Local scheduler for video uploads with per-platform delivery hooks.",
+      "cwd": "/Users/diego/Desktop/Alignment/Moloclips",
+      "command": [
+        "/Users/diego/Desktop/Alignment/Moloclips/.venv/bin/python",
+        "/Users/diego/Desktop/Alignment/Moloclips/Buffet/app.py"
+      ],
+      "port": 8781,
+      "url": "http://127.0.0.1:8781",
+      "log_file": "/tmp/devhub-buffet.log",
+      "watch_paths": [
+        "/Users/diego/Desktop/Alignment/Moloclips/Buffet/app.py",
+        "/Users/diego/Desktop/Alignment/Moloclips/Buffet/static/index.html",
+        "/Users/diego/Desktop/Alignment/Moloclips/Buffet/static/app.js",
+        "/Users/diego/Desktop/Alignment/Moloclips/Buffet/static/styles.css"
+      ],
+      "auto_restart": true
+    }
+  ]
+}

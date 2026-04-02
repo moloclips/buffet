@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Buffet</title>
+    <style>
+      :root {
+        --bg: #f6f4ef;
+        --card: #fffdf8;
+        --text: #1d1d1b;
+        --muted: #5e5a53;
+        --line: #d8d1c4;
+        --accent: #b54708;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: Georgia, "Times New Roman", serif;
+        color: var(--text);
+        background:
+          radial-gradient(circle at top left, #efe4d3, transparent 32rem),
+          linear-gradient(180deg, #fbfaf6, var(--bg));
+      }
+      main {
+        width: min(960px, calc(100vw - 32px));
+        margin: 32px auto 64px;
+        display: grid;
+        gap: 24px;
+      }
+      .hero, .card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        padding: 24px;
+      }
+      h1, h2 {
+        margin: 0 0 12px;
+        line-height: 1.05;
+      }
+      h1 { font-size: clamp(2.3rem, 6vw, 4.5rem); }
+      h2 { font-size: 1.4rem; }
+      p, li {
+        font-size: 1.03rem;
+        line-height: 1.65;
+        color: var(--muted);
+      }
+      .eyebrow {
+        text-transform: uppercase;
+        letter-spacing: 0.14em;
+        color: var(--accent);
+        font-size: 0.8rem;
+        margin-bottom: 10px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px;
+      }
+      a {
+        color: var(--text);
+        text-decoration-thickness: 1px;
+        text-underline-offset: 3px;
+      }
+      .links {
+        display: flex;
+        gap: 18px;
+        flex-wrap: wrap;
+        margin-top: 16px;
+      }
+      @media (max-width: 760px) {
+        .grid { grid-template-columns: 1fr; }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section class="hero">
+        <div class="eyebrow">Buffet</div>
+        <h1>Creator workflow for short-form video publishing.</h1>
+        <p>
+          Buffet is a local publishing tool for creators who prepare short videos,
+          review source context, write descriptions, and upload to connected
+          social platforms. It supports CSV-based timeline metadata, per-platform
+          upload flows, and account connections through official platform APIs.
+        </p>
+        <div class="links">
+          <a href="/privacy.html">Privacy Policy</a>
+          <a href="/terms.html">Terms of Service</a>
+        </div>
+      </section>
+
+      <section class="grid">
+        <article class="card">
+          <h2>What Buffet does</h2>
+          <ul>
+            <li>Helps creators organize short-form video metadata.</li>
+            <li>Stores local timeline and source data in CSV files.</li>
+            <li>Lets a user write titles and descriptions for uploads.</li>
+            <li>Uploads videos to connected creator accounts using official APIs.</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <h2>How Buffet works</h2>
+          <ul>
+            <li>Users connect supported social accounts through OAuth.</li>
+            <li>The app only posts content that the user selects and approves.</li>
+            <li>Platform-specific limits and review rules still apply.</li>
+            <li>Users can revoke access by disconnecting the relevant platform account.</li>
+          </ul>
+        </article>
+      </section>
+    </main>
+  </body>
+</html>
